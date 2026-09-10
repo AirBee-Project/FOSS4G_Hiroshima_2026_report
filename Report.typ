@@ -1,3 +1,5 @@
+#let serif = ("Libertinus Serif", "Hiragino Mincho Pro")
+
 #set page(
   paper: "a4",
   margin: 25mm,
@@ -7,28 +9,32 @@
 )
 
 #set text(
+  font: serif,
   size: 11pt,
   lang: "ja",
 )
 
-#set par(justify: true, leading: 0.8em)
+#set par(justify: true, leading: 0.95em, spacing: 1.5em)
 
-#show heading: set block(above: 1.3em, below: 0.7em)
+#show heading: set text(weight: 600)
+#show heading: set block(above: 1.5em, below: 0.8em)
 #show heading.where(level: 1): set text(size: 14pt)
 #show heading.where(level: 2): set text(size: 12pt)
 #show figure.caption: set text(size: 9pt, fill: luma(90))
+#show figure: set block(above: 1.4em, below: 1.4em)
 
 #let photos2(a, b) = grid(columns: (1fr, 1fr), gutter: 8pt, a, b)
 
 #align(center)[
-  #text(size: 20pt, weight: "bold")[
+  #text(size: 20pt, weight: 600)[
     FOSS4G Hiroshima 2026 報告書
   ]
-  #v(10pt)
-  下川翠珠 / 齋藤智郎 / 加納祐吾
+  #v(12pt)
+  #text(size: 10.5pt)[下川翠珠 / 齋藤智郎 / 加納祐吾]
   #v(2pt)
-  #text(size: 9pt)[2026/09/06]
+  #text(size: 9pt, fill: luma(90))[2026/09/06]
 ]
+#v(6pt)
 
 = はじめに
 
@@ -75,9 +81,11 @@
 == 聴講したセッション
 
 地理空間情報処理に関する様々なセッションを聴講した。時空間IDの活用事例の発表は聴講が叶わなかったが、今後の開発の参考になる発表をいくつか聴くことができた。自前のデータベース上で最短経路を生成するpgRoutingの紹介やQGISとBlender、Cesiumを組み合わせ、熊の出没問題の原因を立体的に可視化する発表、時空間IDと同様に地球をタイル状に分割する規格「IGEO7/Z7」を計算するためのオープンソースライブラリの紹介など、興味深い発表が多くあった。
+
 == 交流会
 
 初日の夜には交流会が開催され、他の発表者や来場者の方々と交流することができた。国土交通省の保有データの変換業務を行っている企業の方や、時空間IDを用いたプロダクトを開発している企業の方と話すことができ、今後の研究・開発に向けて有意義な情報交換となった。
+
 #figure(
   photos2(
     image("IMG_1631.jpg", width: 85%),
@@ -101,7 +109,6 @@
 = 感想
 
 初のカンファレンスでの発表に加え、英語発表ということもあり、とても緊張していたが、練習を重ねていたため、本番はリラックスして発表できた。我々の技術を発信し、時空間IDを普及させる良い機会になったと感じている。今後も、四次元での空域管理を実現させるために、研究・開発を進めていきたい。
-
 
 = 謝辞
 
